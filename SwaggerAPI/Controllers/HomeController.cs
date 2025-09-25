@@ -4,6 +4,8 @@ using System.Diagnostics;
 
 namespace SwaggerAPI.Controllers
 {
+    [Route("v1/home")]
+    [ApiController]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -13,7 +15,14 @@ namespace SwaggerAPI.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        [HttpPost]
+        [Route(nameof(Test))]
+        public async Task<string> Test()
+        {
+            return "";
+        }
+
+        /*public IActionResult Index()
         {
             return View();
         }
@@ -27,6 +36,6 @@ namespace SwaggerAPI.Controllers
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        }*/
     }
 }
